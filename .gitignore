@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Runtime/demo state
+demo/**/images/
+demo/**/wallpaper-candidates/
+demo/**/manifest.jsonl
+demo/**/prompt-log.md
+demo/**/state.json
+demo/**/journals/
+*.log
+
+# Local secrets and environment files
+.env
+.env.*

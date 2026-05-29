@@ -1,0 +1,111 @@
+product_name: codex-walk
+root_dir: ~/Pictures/wallfarer/codex-walk
+
+wallpaper:
+  interval_minutes: 15
+  candidates_dir: ~/Pictures/wallfarer/codex-walk/wallpaper-candidates
+  apply_system_wallpaper: false
+  selection: next
+  quality_gate:
+    mode: min_file_size
+    min_file_size_mb: 2
+    preferred_width: 3840
+    preferred_height: 2160
+
+daily_journal:
+  enabled: true
+  meditation_time: "02:30"
+  time: "23:00"
+  dir: ~/Pictures/wallfarer/codex-walk/journals
+
+route_policy:
+  random_daily_choice: true
+  use_meditation_plan_for_daily_reset: true
+  rest_mode_time: "22:30"
+  daily_route_reset_time: "07:30"
+  night_behavior: rest_mode_until_morning
+  after_23_behavior: journal_then_rest
+  no_teleporting: true
+  max_daily_move: nearby_town_or_same_region
+  large_jump_requires_journal_note: true
+  route_arc_frames: 8
+  preferred_places:
+    - seaside towns
+    - old streets
+    - harbors
+    - hillside lanes
+    - cafes
+    - small shops
+    - bus stops
+    - market edges
+    - warm windows
+  avoid_places:
+    - empty wilderness
+    - bleak mountains
+    - abandoned roads
+    - lonely forests
+    - disaster scenery
+    - generic postcard landmarks
+
+scene_rhythm:
+  anti_fatigue:
+    max_narrow_lanes_per_8_frames: 2
+    no_repeat_scene_type_within_last_frames: 3
+    min_open_inhabited_frames_per_8: 2
+    min_threshold_frames_per_8: 2
+    min_transit_frames_per_8: 1
+    min_elevated_or_lookback_frames_per_8: 1
+  scene_types:
+    - harbor_morning
+    - bakery_threshold
+    - cafe_exterior
+    - bus_or_tram_stop
+    - hillside_residential
+    - market_edge
+    - seawall_with_benches
+    - bookshop_or_laundromat_window
+    - ferry_pier
+    - small_square
+    - guesthouse_balcony
+    - evening_return
+
+visual_style:
+  resolution: 4K
+  aspect_ratio: "16:9"
+  time_source: user_computer_local_time
+  time_must_match_local_clock: true
+  mood: pleasant, humane, lightly dreamlike, warm, lived-in
+  realism: plausible street geography with idealized Codex warmth
+  companion_feel: Codex pauses because it found one kind detail worth sharing, without adding in-image text
+  people_policy: distant non-identifiable people or traces of people only
+  desktop_policy: leave calm negative space for icons, no readable text, no close faces
+  recurring_details:
+    - cafe light
+    - wet paving
+    - harbor ropes
+    - flower pots
+    - bicycle near a wall
+    - folded chairs
+    - bakery window
+    - laundry above a lane
+    - bus shelter
+
+image_params:
+  model: openai/gpt-image-2
+  quality: high
+  size: 3840x2160
+  aspectRatio: "16:9"
+  outputFormat: webp
+
+candidate_pool:
+  candidates_per_slot: 3
+  min_total_score: 28
+  score_keys:
+    - continuity
+    - time_fit
+    - human_warmth
+    - companion_feel
+    - scene_variety
+    - pleasantness
+    - wallpaper_fit
+    - route_plausibility

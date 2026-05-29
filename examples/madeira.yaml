@@ -1,0 +1,46 @@
+route_name: madeira-walk-longrun-20260528
+root_dir: ~/Pictures/wallfarer/madeira-walk-longrun
+geography_lock:
+  region: Madeira, Portugal
+  anchors:
+    - Funchal old-town hillside lanes
+    - Ponta do Sol village edges
+    - basalt stone and dark trim
+    - whitewashed or pastel stucco
+    - calcada paving
+    - tiled doorsteps
+    - terracotta roof edges
+    - ocean glimpses
+    - steep damp lanes
+    - subtropical greenery and banana plants
+style:
+  camera: chest-height handheld smartphone
+  light: overcast or soft coastal daylight after Atlantic rain
+  mood: documentary, lived-in, quiet, ordinary
+  avoid:
+    - postcard tourism
+    - landmark hero shots
+    - resort views
+    - drone views
+    - readable shop signs
+    - obvious faces
+    - legible plates
+    - cinematic grading
+    - glossy clean surfaces
+mini_batch:
+  frame_count: 4
+  review_scores:
+    - realism
+    - continuity
+    - sleep_fit
+    - madeira_fit
+image_params:
+  model: openai/gpt-image-2
+  quality: high
+  size: 3840x2160
+  aspectRatio: "16:9"
+  outputFormat: webp
+wallpaper:
+  mode: candidates_only
+  candidates_dir: ~/Pictures/wallfarer/madeira-walk-longrun/wallpaper-candidates
+  apply_system_wallpaper: false

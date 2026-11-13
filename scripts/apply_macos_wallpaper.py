@@ -50,13 +50,16 @@ def valid_image(path: Path) -> bool:
 
 
 def read_dimension(path: Path, key: str) -> int:
-    result = subprocess.run(
-        ["sips", "-g", key, str(path)],
-        check=True,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
+    try:
+        result = subprocess.run(
+            ["sips", "-g", key, str(path)],
+            check=True,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+    except FileNotFoundError:
+        raise SystemExit("sips not found: image validation requires macOS (sips).") from None
     for line in result.stdout.splitlines():
         line = line.strip()
         prefix = f"{key}:"

@@ -31,7 +31,27 @@ python3 scripts/validate_wallpaper_asset.py \
   --image <image>
 ```
 
+## Collect Candidates
+
+Dry-run first (prints selected candidates, copies nothing):
+
+```bash
+python3 scripts/collect_wallpaper_candidates.py \
+  --manifest <manifest.jsonl> \
+  --out-dir <wallpaper-candidates-dir> \
+  --dry-run
+```
+
 ## Apply Wallpaper
+
+Dry-run (default, does not change the wallpaper):
+
+```bash
+python3 scripts/apply_macos_wallpaper.py \
+  --image <image>
+```
+
+Apply, only after the user explicitly enables wallpaper changes:
 
 ```bash
 python3 scripts/apply_macos_wallpaper.py \

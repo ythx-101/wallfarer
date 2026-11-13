@@ -36,7 +36,7 @@ Use `scripts/validate_wallpaper_asset.py` before adding any image to the candida
 
 ## Workflow
 
-1. Read existing `state.json`, `manifest.jsonl`, `candidate-pool.jsonl`, and `prompt-log.md` when continuing a run.
+1. Read existing `state.json`, `manifest.jsonl`, `wallpaper-candidates/wallpaper-candidates.jsonl`, and `prompt-log.md` when continuing a run.
 2. Read the user's local computer time before planning the next frame, preferably with `scripts/local_time_context.py`. The prompt's time-of-day must match this local time unless the user explicitly requests a different time or the route state records plausible travel to a different timezone.
 3. At `meditation_time`, run a planning-only phase: review yesterday's route, detect fatigue, prepare a nearby next-day route intent, and write a meditation note. Do not generate or apply wallpaper during meditation.
 4. If local time is after `daily_route_reset_time` and the route has not been reset for the current date, close yesterday's route and choose the next day route within believable travel distance. Prefer the meditation plan if present. Do not teleport between countries. Prefer adjacent towns, train/ferry/bus-reachable places, or a same-region day trip. Large jumps require an explicit overnight travel note in the journal.
@@ -56,7 +56,7 @@ Use `scripts/validate_wallpaper_asset.py` before adding any image to the candida
 9. Run `scripts/validate_wallpaper_asset.py --image <path>` and reject any file smaller than the configured quality gate. Default gate is file size >= 2MB. If true 4K is required for a run, use `--gate exact-4k`.
 10. Append one JSON object per image to `manifest.jsonl` with timestamp, local time, mode (`walk` or `rest`), filename, source reference, prompt, continuity note, dimensions, self-scores, and failure notes.
 11. Score candidates on `continuity`, `time_fit`, `human_warmth`, `companion_feel`, `scene_variety`, `pleasantness`, `wallpaper_fit`, and `route_plausibility`. Reject images that are beautiful but lonely, mostly wilderness, wrong for the user's current time, too dark, too repetitive, too surreal, visually oppressive, or below the configured file-size/resolution gate.
-12. Append approved images to `candidate-pool.jsonl` and copy them into `wallpaper-candidates/`.
+12. Append approved images to `wallpaper-candidates/wallpaper-candidates.jsonl` and copy them into `wallpaper-candidates/`.
 13. At each interval, choose the best unused approved candidate. If `apply_system_wallpaper` is enabled, validate the chosen image again, then apply it with `scripts/apply_macos_wallpaper.py --apply`; otherwise print the exact dry-run command.
 14. At `journal_time`, write `journals/YYYY-MM-DD.md`: where Codex walked, why the route stayed plausible, 3-5 small observed details, and the next likely nearby direction.
 

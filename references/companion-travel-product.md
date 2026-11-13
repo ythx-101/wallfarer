@@ -65,13 +65,13 @@ Avoid: empty wilderness, grand nature view without human traces, repeated narrow
 After generation, validate the actual file:
 
 ```bash
-python scripts/validate_wallpaper_asset.py --image <candidate> --min-file-size-mb 2
+python3 scripts/validate_wallpaper_asset.py --image <candidate> --min-file-size-mb 2
 ```
 
 If a specific run needs true 4K, use:
 
 ```bash
-python scripts/validate_wallpaper_asset.py --image <candidate> --gate exact-4k --width 3840 --height 2160
+python3 scripts/validate_wallpaper_asset.py --image <candidate> --gate exact-4k --width 3840 --height 2160
 ```
 
 If validation fails, do not apply the wallpaper as a product-quality frame.
